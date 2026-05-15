@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
-import { Trophy, ArrowLeft, Crown, Medal, Star, Zap, User, Gamepad2, X, Clock } from 'lucide-react';
+import { Trophy, ArrowLeft, Crown, Medal, Star, Zap, User, Gamepad2, X, Clock, UserPlus } from 'lucide-react';
+import LoginModal from '../components/LoginModal';
 import { db } from '../firebase';
 import { collection, query, onSnapshot } from 'firebase/firestore';
 
@@ -66,9 +67,14 @@ export default function Leaderboard() {
   const [loading, setLoading] = useState(true);
   const [selectedPlayer, setSelectedPlayer] = useState(null);
   const [currentUser, setCurrentUser] = useState(null);
+  const [isLoginOpen, setIsLoginOpen] = useState(false);
+
+  const fetchUsername = () => {
+    setCurrentUser(localStorage.getItem('shoxa_username'));
+  };
 
   useEffect(() => {
-    setCurrentUser(localStorage.getItem('shoxa_username'));
+    fetchUsername();
   }, []);
 
   useEffect(() => {
@@ -266,17 +272,23 @@ export default function Leaderboard() {
               <motion.div 
                 initial={{ opacity: 0, y: -20 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="mb-12 glass-panel border-l-4 border-l-red-500 p-6 rounded-2xl flex items-center gap-6 bg-red-500/5 shadow-[0_0_20px_rgba(239,68,68,0.1)]"
+                className="mb-12 glass-panel border-l-4 border-l-red-500 p-6 rounded-2xl flex flex-col md:flex-row items-center gap-6 bg-red-500/5 shadow-[0_0_20px_rgba(239,68,68,0.1)]"
               >
                 <div className="w-14 h-14 bg-red-500/20 rounded-full flex items-center justify-center flex-shrink-0 border border-red-500/30">
                   <User className="w-7 h-7 text-red-500" />
                 </div>
-                <div>
-                  <h4 className="text-xl font-bold text-red-500 mb-1 uppercase tracking-wider">Siz o'z nomingizni kiritmagansiz!</h4>
+                <div className="flex-1 text-center md:text-left">
+                  <h4 className="text-xl font-bold text-red-500 mb-1 uppercase tracking-wider">Siz hali ham ro'yxatdan o'tmagansiz!</h4>
                   <p className="text-gray-400">
-                    Sizning natijalaringiz saqlanmaydi va reytingda ko'rinmaysiz. Ism kiritish uchun <span onClick={() => navigate('/')} className="text-cyber-primary cursor-pointer hover:underline">Bosh sahifaga</span> o'ting.
+                    Siz hali ham ro'yxatdan o'tmagansiz, shuning uchun ham reytinglar oynasiga qo'shila olmaysiz. Reytingda ko'rinish uchun ismingizni kiriting.
                   </p>
                 </div>
+                <button 
+                  onClick={() => setIsLoginOpen(true)}
+                  className="bg-cyber-primary text-black font-bold px-6 py-3 rounded-xl flex items-center gap-2 hover:scale-105 transition-all shadow-[0_0_15px_rgba(0,240,255,0.4)] whitespace-nowrap"
+                >
+                  <UserPlus className="w-5 h-5" /> Ro'yxatdan o'tish
+                </button>
               </motion.div>
             )}
             
@@ -408,6 +420,15 @@ export default function Leaderboard() {
           </div>
         )}
       </AnimatePresence>
+      
+      <LoginModal 
+        isOpen={isLoginOpen} 
+        onClose={() => setIsLoginOpen(false)} 
+        onSave={(name) => {
+          setCurrentUser(name);
+          setIsLoginOpen(false);
+        }} 
+      />
 
     </div>
   );
