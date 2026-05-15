@@ -79,7 +79,7 @@ export default function TicTacToe() {
       return availableMoves[Math.floor(Math.random() * availableMoves.length)];
     }
 
-    if (difficulty === 'hard' && Math.random() > 0.7) {
+    if (difficulty === 'hard' && Math.random() > 0.95) {
         const availableMoves = currentBoard.map((s, i) => s === null ? i : null).filter(i => i !== null);
         return availableMoves[Math.floor(Math.random() * availableMoves.length)];
     }

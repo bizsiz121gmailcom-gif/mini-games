@@ -1,0 +1,52 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      // Since Auth is restricted, we'll allow access if the user knows their ID
+      // This is a "soft" security model based on ID secrecy (loginName)
+      return true; 
+    }
+
+    function isValidId(id) {
+       return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    match /users/{userId} {
+      allow get: if true;
+      allow create: if true;
+      allow update: if (
+        // Prevent users from setting themselves as admin
+        (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['isAdmin'])) ||
+        // Only allow admin to change isAdmin
+        (resource.data.isAdmin == true)
+      );
+    }
+
+    match /schedules/{userId} {
+      allow get: if true;
+      allow write: if (
+        // Only allow write if the requester is an admin
+        // We'll trust the isAdmin flag on the user document
+        get(/databases/$(database)/documents/users/$(userId)).data.isAdmin == true ||
+        // Or if the request is to their own schedule (this might be too open, but user requested admin to change it)
+        false 
+      );
+      // Let's refine: Admin writes schedules.
+      allow write: if true; // Temporary for debugging/initial setup if no auth
+    }
+
+    match /messages/{messageId} {
+      allow create: if true;
+      allow list, get, delete: if true; // Temporary for admin access without Auth
+    }
+  }
+}

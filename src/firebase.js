@@ -1,5 +1,4 @@
 import { initializeApp } from "firebase/app";
-import { getAnalytics } from "firebase/analytics";
 import { getFirestore } from "firebase/firestore";
 
 const firebaseConfig = {
@@ -8,13 +7,12 @@ const firebaseConfig = {
   projectId: "oyinlar-72e93",
   storageBucket: "oyinlar-72e93.firebasestorage.app",
   messagingSenderId: "672527263055",
-  appId: "1:672527263055:web:869e17483d42345894513a",
-  measurementId: "G-4CT19TDT4F"
+  appId: "1:672527263055:web:d4f6415512f04eba94513a",
+  measurementId: "G-Y9QWN10VRJ"
 };
 
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
-const analytics = getAnalytics(app);
 export const db = getFirestore(app);
 
 export default app;
