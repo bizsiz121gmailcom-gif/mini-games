@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { User, X, Save } from 'lucide-react';
 
 export default function LoginModal({ isOpen, onClose, onSave }) {
-  const [name, setName] = useState('');
+  const [name, setName] = useState(localStorage.getItem('shoxa_username') || '');
 
   if (!isOpen) return null;
 

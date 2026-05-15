@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
-import { Gamepad2, Trophy, Users, ChevronRight, Play, User, X } from 'lucide-react';
+import { Gamepad2, Trophy, Users, ChevronRight, Play, User, X, LogOut } from 'lucide-react';
 import LoginModal from '../components/LoginModal';
 
 const games = [
@@ -22,13 +22,25 @@ export default function Home() {
 
   useEffect(() => {
     const savedName = localStorage.getItem('shoxa_username');
-    if (savedName) setUsername(savedName);
+    if (savedName) {
+      setUsername(savedName);
+    } else {
+      const timer = setTimeout(() => setIsLoginOpen(true), 1500);
+      return () => clearTimeout(timer);
+    }
   }, []);
 
   const handleStartRandom = () => {
     const availableGames = games.filter(g => g.active);
     const randomGame = availableGames[Math.floor(Math.random() * availableGames.length)];
     navigate(randomGame.path);
+  };
+
+  const handleLogout = () => {
+    localStorage.removeItem('shoxa_username');
+    setUsername('');
+    // Optionally trigger the modal again after logout
+    setTimeout(() => setIsLoginOpen(true), 1000);
   };
 
   const scrollToAll = () => {
@@ -66,11 +78,20 @@ export default function Home() {
         
         <div>
           {username ? (
-            <div className="flex items-center gap-3 glass-panel px-4 py-2 rounded-full border border-cyber-primary/50 cursor-pointer hover:border-cyber-primary transition-colors" onClick={() => setIsLoginOpen(true)}>
-              <User className="w-5 h-5 text-cyber-primary" />
-              <span className="text-sm">
-                Sizning ismingiz: <strong className="text-cyber-primary">{username}</strong>
-              </span>
+            <div className="flex items-center gap-2">
+              <div className="flex items-center gap-3 glass-panel px-4 py-2 rounded-full border border-cyber-primary/50 cursor-pointer hover:border-cyber-primary transition-colors" onClick={() => setIsLoginOpen(true)}>
+                <User className="w-5 h-5 text-cyber-primary" />
+                <span className="text-sm">
+                  Sizning ismingiz: <strong className="text-cyber-primary">{username}</strong>
+                </span>
+              </div>
+              <button 
+                onClick={handleLogout}
+                className="p-2.5 rounded-full glass-panel border border-red-500/30 text-red-500 hover:bg-red-500 hover:text-white transition-all shadow-[0_0_10px_rgba(239,68,68,0.2)]"
+                title="Chiqish"
+              >
+                <LogOut className="w-5 h-5" />
+              </button>
             </div>
           ) : (
             <button 

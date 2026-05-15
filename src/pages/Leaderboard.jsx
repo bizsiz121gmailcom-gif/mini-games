@@ -65,6 +65,11 @@ export default function Leaderboard() {
   const [players, setPlayers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [selectedPlayer, setSelectedPlayer] = useState(null);
+  const [currentUser, setCurrentUser] = useState(null);
+
+  useEffect(() => {
+    setCurrentUser(localStorage.getItem('shoxa_username'));
+  }, []);
 
   useEffect(() => {
     // We fetch all records to aggregate them. For a huge app this might need a Cloud Function,
@@ -257,6 +262,24 @@ export default function Leaderboard() {
           </div>
         ) : (
           <>
+            {!currentUser && (
+              <motion.div 
+                initial={{ opacity: 0, y: -20 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="mb-12 glass-panel border-l-4 border-l-red-500 p-6 rounded-2xl flex items-center gap-6 bg-red-500/5 shadow-[0_0_20px_rgba(239,68,68,0.1)]"
+              >
+                <div className="w-14 h-14 bg-red-500/20 rounded-full flex items-center justify-center flex-shrink-0 border border-red-500/30">
+                  <User className="w-7 h-7 text-red-500" />
+                </div>
+                <div>
+                  <h4 className="text-xl font-bold text-red-500 mb-1 uppercase tracking-wider">Siz o'z nomingizni kiritmagansiz!</h4>
+                  <p className="text-gray-400">
+                    Sizning natijalaringiz saqlanmaydi va reytingda ko'rinmaysiz. Ism kiritish uchun <span onClick={() => navigate('/')} className="text-cyber-primary cursor-pointer hover:underline">Bosh sahifaga</span> o'ting.
+                  </p>
+                </div>
+              </motion.div>
+            )}
+            
             {/* Top 3 Podium */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-20 items-end px-4">
               <TopPlayerCard player={players[1]} rank={2} />
