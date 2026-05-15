@@ -278,6 +278,40 @@ export default function TicTacToe() {
               </div>
 
               <div className="grid grid-cols-3 gap-3 p-4 glass-panel rounded-3xl border border-white/10 shadow-[0_0_40px_rgba(0,0,0,0.5)]">
+                {board.map((square, i) => (
+                  <button
+                    key={i}
+                    onClick={() => handleClick(i)}
+                    disabled={square !== null || winner !== null || (!isXNext && mode === 'pve')}
+                    className={`w-20 h-20 md:w-24 md:h-24 rounded-2xl flex items-center justify-center text-4xl font-black transition-all transform hover:scale-105 ${
+                      winningLine?.includes(i) ? 'bg-cyber-primary text-black shadow-[0_0_20px_rgba(0,240,255,0.4)]' : 'glass-panel border border-white/5 hover:border-white/20'
+                    }`}
+                  >
+                    <AnimatePresence mode="wait">
+                      {square === 'X' && (
+                        <motion.span 
+                          key="X"
+                          initial={{ scale: 0.5, opacity: 0, rotate: -45 }} 
+                          animate={{ scale: 1, opacity: 1, rotate: 0 }} 
+                          className="text-cyber-primary drop-shadow-[0_0_10px_rgba(0,240,255,0.5)]"
+                        >
+                          X
+                        </motion.span>
+                      )}
+                      {square === 'O' && (
+                        <motion.span 
+                          key="O"
+                          initial={{ scale: 0.5, opacity: 0, rotate: 45 }} 
+                          animate={{ scale: 1, opacity: 1, rotate: 0 }} 
+                          className="text-cyber-secondary drop-shadow-[0_0_10px_rgba(255,0,255,0.5)]"
+                        >
+                          O
+                        </motion.span>
+                      )}
+                    </AnimatePresence>
+                  </button>
+                ))}
+              </div>
             </motion.div>
           )}
 
