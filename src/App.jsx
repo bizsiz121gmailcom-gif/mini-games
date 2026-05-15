@@ -8,7 +8,7 @@ import TicTacToe from './pages/TicTacToe';
 
 function App() {
   return (
-    <Router>
+    <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
       <div className="min-h-screen bg-cyber-dark text-white font-cyber">
         <Routes>
           <Route path="/" element={<Home />} />
