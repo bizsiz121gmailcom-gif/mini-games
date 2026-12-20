@@ -1,511 +1,364 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="All songs in one web. Upload your own MP3 and WAV files, create playlists, add YouTube links, and enjoy a live audio visualizer.">
-<title>All Songs in One Web · Your Music. Your Mood. Your World.</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg: #05060a;
-    --panel: #0b0d13;
-    --line: #1b1f2b;
-    --text: #e8ecf5;
-    --muted: #6f7890;
-    --cyan: #3ef0ff;
-    --magenta: #ff3d9a;
-    --violet: #8b5cff;
-    --bass: 0;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  button, input, select { font: inherit; color: inherit; }
-  button { background: none; border: 0; cursor: pointer; }
-  :focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font: 15px/1.5 "Manrope", system-ui, sans-serif;
-    min-height: 100vh;
-    padding-bottom: 112px;
-  }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Command Center — Personal Productivity Dashboard</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter & Plus Jakarta Sans Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            slatebg: '#050811',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Dynamic Theme Accent Variables */
+    :root {
+      --accent-1: #06b6d4;
+      --accent-2: #6366f1;
+      --accent-glow: rgba(6, 182, 212, 0.22);
+      --accent-soft: rgba(6, 182, 212, 0.12);
+      --accent-border: rgba(6, 182, 212, 0.35);
+      --accent-text: #67e8f9;
+    }
 
-  /* Layout */
-  .app { display: grid; grid-template-columns: minmax(0, 1fr) 340px; min-height: 100vh; }
-  .main { display: flex; flex-direction: column; min-width: 0; }
+    body[data-theme="violet"] {
+      --accent-1: #a855f7;
+      --accent-2: #ec4899;
+      --accent-glow: rgba(168, 85, 247, 0.24);
+      --accent-soft: rgba(168, 85, 247, 0.14);
+      --accent-border: rgba(168, 85, 247, 0.38);
+      --accent-text: #d8b4fe;
+    }
 
-  /* Stage + visualizer */
-  .stage {
-    position: relative;
-    height: 52vh;
-    min-height: 300px;
-    overflow: hidden;
-    isolation: isolate;
-    border-bottom: 1px solid var(--line);
-  }
-  .stage::before {
-    content: "";
-    position: absolute;
-    inset: -30%;
-    z-index: -1;
-    background: radial-gradient(closest-side, rgba(139, 92, 255, .45), transparent);
-    opacity: calc(.2 + var(--bass) * 1.4);
-    transform: scale(calc(1 + var(--bass) * .3));
-    pointer-events: none;
-  }
-  .stage.drag { outline: 1px dashed var(--cyan); outline-offset: -12px; }
-  #viz { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .now {
-    position: absolute; left: 0; right: 0; bottom: 0;
-    padding: 32px; max-width: 760px; z-index: 1;
-  }
-  .title {
-    font: 600 clamp(1.4rem, 3.2vw, 2.6rem)/1.15 "Unbounded", sans-serif;
-    letter-spacing: -.01em;
-    overflow-wrap: anywhere;
-    text-shadow: 0 0 calc(6px + var(--bass) * 36px) rgba(62, 240, 255, .55);
-  }
-  .sub { color: var(--muted); margin-top: 8px; }
+    body[data-theme="emerald"] {
+      --accent-1: #10b981;
+      --accent-2: #06b6d4;
+      --accent-glow: rgba(16, 185, 129, 0.22);
+      --accent-soft: rgba(16, 185, 129, 0.13);
+      --accent-border: rgba(16, 185, 129, 0.38);
+      --accent-text: #6ee7b7;
+    }
 
-  /* YouTube embed */
-  .yt { display: none; padding: 20px 32px 0; }
-  .yt iframe {
-    display: block; width: 100%; max-width: 880px; aspect-ratio: 16 / 9;
-    border: 0; border-radius: 12px; background: #000;
-  }
+    body[data-theme="gold"] {
+      --accent-1: #f59e0b;
+      --accent-2: #f43f5e;
+      --accent-glow: rgba(245, 158, 11, 0.22);
+      --accent-soft: rgba(245, 158, 11, 0.13);
+      --accent-border: rgba(245, 158, 11, 0.38);
+      --accent-text: #fcd34d;
+    }
 
-  /* Intake */
-  .intake { display: flex; flex-wrap: wrap; gap: 12px; padding: 20px 32px; align-items: center; }
-  .btn {
-    padding: 10px 16px; border: 1px solid var(--line); border-radius: 10px;
-    background: var(--panel); transition: border-color .2s, color .2s;
-  }
-  .btn:hover { border-color: var(--cyan); color: var(--cyan); }
-  .yt-form { display: flex; gap: 8px; flex: 1; min-width: 260px; flex-wrap: wrap; }
-  .yt-form input {
-    flex: 1; min-width: 0; background: var(--panel); border: 1px solid var(--line);
-    border-radius: 10px; padding: 10px 14px;
-  }
-  .yt-form input:focus { outline: none; border-color: var(--magenta); }
-  .msg { color: var(--magenta); font-size: .9em; width: 100%; min-height: 1.2em; }
+    body {
+      background-color: #050811;
+      color: #f1f5f9;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
 
-  /* Playlist sidebar */
-  .side {
-    border-left: 1px solid var(--line); background: var(--panel);
-    display: flex; flex-direction: column; min-height: 0;
-  }
-  .side-head { display: flex; gap: 8px; padding: 16px; border-bottom: 1px solid var(--line); }
-  .side select {
-    flex: 1; min-width: 0; background: var(--bg); border: 1px solid var(--line);
-    border-radius: 8px; padding: 8px 10px;
-  }
-  .side .btn { padding: 8px 12px; }
-  .tracks { list-style: none; overflow: auto; flex: 1; padding: 8px; }
-  .track { display: flex; align-items: center; border-radius: 10px; }
-  .track:hover { background: rgba(255, 255, 255, .03); }
-  .t-play {
-    flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px;
-    padding: 10px; text-align: left;
-  }
-  .idx { width: 22px; color: var(--muted); text-align: center; font-variant-numeric: tabular-nums; }
-  .t-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .track.on .t-name { color: var(--cyan); }
-  .track.on .idx { color: var(--magenta); }
-  .badge { font-size: .72rem; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; }
-  .t-del { color: var(--muted); font-size: 1.2rem; padding: 6px 10px; border-radius: 8px; }
-  .t-del:hover { color: var(--magenta); }
-  .empty { display: none; color: var(--muted); padding: 28px 24px; line-height: 1.6; overflow: auto; }
-  .empty h2 { font: 600 1.05rem/1.3 "Unbounded", sans-serif; color: var(--text); margin-bottom: 10px; }
-  .empty p + p { margin-top: 12px; }
-  .empty ul { list-style: none; margin: 16px 0; display: grid; gap: 8px; }
-  .empty li { color: var(--text); }
-  .empty li::before {
-    content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 10px;
-    border-radius: 50%; background: var(--cyan); box-shadow: 0 0 8px var(--cyan); vertical-align: middle;
-  }
-  .empty .tagline { color: var(--magenta); }
+    /* Animated Aurora Mesh Background */
+    .aurora-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 0%, rgba(15, 23, 42, 0.9), #050811 70%);
+    }
 
-  /* Player bar */
-  .player {
-    position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
-    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
-    gap: 24px; align-items: center; padding: 14px 24px;
-    background: rgba(11, 13, 19, .9); backdrop-filter: blur(14px);
-    border-top: 1px solid var(--line);
-  }
-  .np { min-width: 0; }
-  .np-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .np-sub { color: var(--muted); font-size: .85rem; }
-  .ctrls { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; }
-  .btns { display: flex; align-items: center; gap: 10px; }
-  .icon {
-    width: 40px; height: 40px; display: grid; place-items: center;
-    border-radius: 50%; color: var(--text); transition: color .2s;
-  }
-  .icon:hover { color: var(--cyan); }
-  .icon.toggle { width: auto; padding: 0 8px; font-size: .8rem; color: var(--muted); }
-  .icon.toggle.on { color: var(--cyan); }
-  .play {
-    width: 52px; height: 52px; color: #fff;
-    background: linear-gradient(135deg, var(--magenta), var(--violet));
-    box-shadow: 0 0 24px rgba(255, 61, 154, .45);
-    transition: box-shadow .25s, transform .15s;
-  }
-  .play:hover { color: #fff; box-shadow: 0 0 34px rgba(255, 61, 154, .7); }
-  .play:active { transform: scale(.96); }
-  .seek {
-    display: flex; align-items: center; gap: 10px; width: 100%;
-    font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums;
-  }
-  input[type="range"] {
-    -webkit-appearance: none; appearance: none; flex: 1; min-width: 0;
-    height: 4px; border-radius: 4px; background: var(--line); cursor: pointer;
-  }
-  input[type="range"]::-webkit-slider-thumb {
-    -webkit-appearance: none; width: 12px; height: 12px; border-radius: 50%;
-    background: var(--cyan); box-shadow: 0 0 10px var(--cyan);
-  }
-  input[type="range"]::-moz-range-thumb {
-    width: 12px; height: 12px; border: 0; border-radius: 50%;
-    background: var(--cyan); box-shadow: 0 0 10px var(--cyan);
-  }
-  input[type="range"]:disabled { opacity: .35; cursor: default; }
-  .vol { justify-self: end; width: 100%; max-width: 200px; }
+    .aurora-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(110px);
+      opacity: 0.42;
+      will-change: transform;
+      animation: auroraFloat 22s ease-in-out infinite alternate;
+    }
 
-  .side-tools { display: flex; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
-  .side-tools input {
-    flex: 1; min-width: 0; background: var(--bg); border: 1px solid var(--line);
-    border-radius: 8px; padding: 8px 10px;
-  }
-  .side-tools input:focus { outline: none; border-color: var(--cyan); }
-  .side-tools .btn { padding: 8px 12px; white-space: nowrap; }
-  .side-tools .btn.on { border-color: var(--magenta); color: var(--magenta); }
-  .t-meta { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-  .t-meta .t-name { flex: none; }
-  .t-artist { color: var(--muted); font-size: .82rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .fav { color: var(--muted); font-size: 1rem; padding: 6px 8px; border-radius: 8px; }
-  .fav:hover { color: var(--magenta); }
-  .fav.on { color: var(--magenta); }
-  .nomatch { color: var(--muted); padding: 16px; list-style: none; }
+    .aurora-orb-1 {
+      width: 52vw; height: 52vw; max-width: 680px; max-height: 680px;
+      top: -18%; left: -10%;
+      background: radial-gradient(circle, var(--accent-1) 0%, transparent 70%);
+    }
 
-  /* Responsive */
-  @media (max-width: 820px) {
-    .app { grid-template-columns: 1fr; }
-    .side { border-left: 0; border-top: 1px solid var(--line); }
-    .stage { height: 40vh; min-height: 260px; }
-    .now, .intake, .yt { padding-left: 20px; padding-right: 20px; }
-    .player { grid-template-columns: 1fr; gap: 12px; padding: 12px 16px; }
-    .vol { display: none; }
-    body { padding-bottom: 170px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before { transition: none !important; }
-  }
-</style>
+    .aurora-orb-2 {
+      width: 48vw; height: 48vw; max-width: 620px; max-height: 620px;
+      top: 5%; right: -12%;
+      background: radial-gradient(circle, var(--accent-2) 0%, transparent 70%);
+      animation-duration: 26s; animation-delay: -6s;
+    }
+
+    .aurora-orb-3 {
+      width: 44vw; height: 44vw; max-width: 560px; max-height: 560px;
+      bottom: -18%; left: 28%;
+      background: radial-gradient(circle, rgba(30, 58, 138, 0.55) 0%, transparent 70%);
+      animation-duration: 30s; animation-delay: -12s;
+    }
+
+    @keyframes auroraFloat {
+      0%   { transform: translate3d(0, 0, 0) scale(1); }
+      50%  { transform: translate3d(4%, 6%, 0) scale(1.06); }
+      100% { transform: translate3d(-4%, 2%, 0) scale(0.96); }
+    }
+
+    .bg-grid-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), transparent 90%);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), transparent 90%);
+    }
+
+    .glass-card {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.62) 0%, rgba(9, 13, 24, 0.72) 100%);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow:
+        0 20px 45px -15px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
+        inset 0 -1px 0 0 rgba(255, 255, 255, 0.02);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .glass-card:hover {
+      border-color: var(--accent-border);
+      box-shadow:
+        0 24px 50px -15px rgba(0, 0, 0, 0.78),
+        0 0 32px -8px var(--accent-glow),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .accent-gradient-bg { background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); }
+    .accent-gradient-text {
+      background: linear-gradient(135deg, #ffffff 15%, var(--accent-text) 65%, #e2e8f0 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .accent-pill { background-color: var(--accent-soft); border-color: var(--accent-border); color: var(--accent-text); }
+    .accent-ring-glow { filter: drop-shadow(0 0 10px var(--accent-glow)); }
+    .accent-shadow { box-shadow: 0 10px 25px -8px var(--accent-glow); }
+
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.25); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent-1); }
+
+    .progress-ring__circle {
+      transition: stroke-dashoffset 0.5s linear, stroke 0.3s ease;
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+
+    @keyframes subtlePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.78; transform: scale(0.99); }
+    }
+    .timer-active { animation: subtlePulse 2s ease-in-out infinite; }
+    button:active:not(:disabled), .calc-btn:active { transform: scale(0.96); }
+    .theme-swatch { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .theme-swatch.active {
+      transform: scale(1.18);
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85), 0 0 12px var(--accent-glow);
+    }
+    #toast { transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+  </style>
 </head>
-<body>
-<div class="app">
-  <main class="main">
-    <section class="stage" id="stage">
-      <canvas id="viz" aria-hidden="true"></canvas>
-      <div class="now">
-        <h1 class="title" id="title">Your Music. Your Mood. Your World.</h1>
-        <p class="sub" id="sub">Press Play and Feel the Music!</p>
+<body data-theme="cyan" class="font-sans antialiased selection:bg-cyan-500/30 selection:text-white">
+
+  <div class="aurora-bg" aria-hidden="true">
+    <div class="aurora-orb aurora-orb-1"></div>
+    <div class="aurora-orb aurora-orb-2"></div>
+    <div class="aurora-orb aurora-orb-3"></div>
+  </div>
+  <div class="bg-grid-overlay" aria-hidden="true"></div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9">
+
+    <header class="glass-card rounded-3xl p-5 sm:p-6 mb-7 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+      <div class="flex items-center gap-4">
+        <div class="w-12 h-12 rounded-2xl accent-gradient-bg accent-shadow flex items-center justify-center shrink-0 border border-white/20">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2.5">
+            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight accent-gradient-text">Command Center</h1>
+            <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border accent-pill">
+              <span class="w-1.5 h-1.5 rounded-full bg-current animate-pulse"></span>
+              Workspace
+            </span>
+          </div>
+          <p id="greeting-text" class="text-xs sm:text-sm text-slate-400 font-medium mt-0.5">Welcome back, let's get things done.</p>
+        </div>
       </div>
-    </section>
 
-    <div class="yt" id="ytWrap">
-      <iframe id="ytFrame" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="YouTube player"></iframe>
-    </div>
+      <div class="flex flex-wrap items-center justify-between lg:justify-end gap-5 border-t lg:border-t-0 border-white/10 pt-4 lg:pt-0">
+        <div class="flex items-center gap-2.5 bg-slate-950/50 border border-white/10 rounded-full px-3.5 py-2" title="Switch accent theme">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mr-1">Theme</span>
+          <button data-theme-btn="cyan" aria-label="Cyber Cyan theme" class="theme-swatch w-4 h-4 rounded-full bg-gradient-to-tr from-cyan-400 to-indigo-500 cursor-pointer"></button>
+          <button data-theme-btn="violet" aria-label="Electric Violet theme" class="theme-swatch w-4 h-4 rounded-full bg-gradient-to-tr from-purple-500 to-pink-500 cursor-pointer"></button>
+          <button data-theme-btn="emerald" aria-label="Emerald Neon theme" class="theme-swatch w-4 h-4 rounded-full bg-gradient-to-tr from-emerald-400 to-cyan-500 cursor-pointer"></button>
+          <button data-theme-btn="gold" aria-label="Sunset Gold theme" class="theme-swatch w-4 h-4 rounded-full bg-gradient-to-tr from-amber-400 to-rose-500 cursor-pointer"></button>
+        </div>
 
-    <section class="intake">
-      <label class="btn" for="fileInput">Add audio files</label>
-      <input type="file" id="fileInput" accept=".mp3,.wav,audio/mpeg,audio/wav" multiple hidden>
-      <form class="yt-form" id="ytForm">
-        <input id="ytUrl" type="text" inputmode="url" placeholder="Paste a YouTube link" aria-label="YouTube link">
-        <button class="btn" type="submit">Add link</button>
-        <p class="msg" id="msg" role="status"></p>
-      </form>
-    </section>
-  </main>
+        <div class="flex items-center gap-4">
+          <div class="text-left sm:text-right">
+            <div id="live-date" class="text-[11px] sm:text-xs font-semibold uppercase tracking-widest" style="color: var(--accent-text);">Loading date...</div>
+            <div id="live-clock" class="font-mono text-2xl sm:text-3xl font-bold tracking-tight text-white tabular-nums">00:00:00</div>
+          </div>
+          <div class="hidden sm:flex flex-col items-end text-[11px] text-slate-500 border-l border-white/10 pl-4">
+            <span class="uppercase tracking-wider">Sync</span>
+            <span class="flex items-center gap-1.5 text-emerald-400 font-semibold mt-0.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              Auto-Save
+            </span>
+          </div>
+        </div>
+      </div>
+    </header>
 
-  <aside class="side">
-    <div class="side-head">
-      <select id="listSelect" aria-label="Playlist"></select>
-      <button class="btn" id="newList" type="button">New</button>
-      <button class="btn" id="delList" type="button">Delete</button>
-    </div>
-    <div class="side-tools">
-      <input type="search" id="search" placeholder="Search songs" aria-label="Search songs">
-      <button class="btn" id="favFilter" type="button">♥ Favorites</button>
-    </div>
-    <ol class="tracks" id="tracks"></ol>
-    <div class="empty" id="empty">
-      <h2>All songs in one web</h2>
-      <p>Enjoy all your favorite music in one place. Upload your MP3 and WAV files, create playlists, organize your songs, and enjoy a beautiful music experience.</p>
-      <ul>
-        <li>Play all your favorite songs</li>
-        <li>Upload MP3 and WAV files</li>
-        <li>Create your own playlists</li>
-        <li>Control volume and playback</li>
-        <li>Enjoy a live audio visualizer</li>
-        <li>Modern minimalist dark-mode design</li>
-        <li>Add YouTube music links</li>
-      </ul>
-      <p>Add audio files above, or drop them anywhere on the page.</p>
-      <p class="tagline">One website. All your music. Endless vibes.</p>
-    </div>
-  </aside>
-</div>
+    <main class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- 1. TO-DO LIST -->
+      <section class="glass-card rounded-2xl p-5 flex flex-col h-[460px]">
+        <div class="flex items-center justify-between mb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="p-2 rounded-lg bg-cyan-500/15 text-cyan-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </span>
+            <h2 class="text-base font-bold text-slate-100">Tasks</h2>
+          </div>
+          <span id="todo-counter" class="text-xs font-mono px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">0 left</span>
+        </div>
 
-<footer class="player">
-  <div class="np">
-    <div class="np-title" id="npTitle">Nothing playing</div>
-    <div class="np-sub" id="npSub">Select a track to start</div>
-  </div>
+        <form id="todo-form" class="flex gap-2 mb-3">
+          <input id="todo-input" type="text" placeholder="Add a new task..." class="flex-1 bg-slate-900/70 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500/50 transition" autocomplete="off" />
+          <button type="submit" class="px-4 py-2.5 rounded-xl accent-gradient-bg accent-shadow text-white font-semibold text-sm transition hover:brightness-110 cursor-pointer shrink-0">Add</button>
+        </form>
 
-  <div class="ctrls">
-    <div class="btns">
-      <button class="icon toggle" id="shuffleBtn" type="button" aria-pressed="false">Shuffle</button>
-      <button class="icon" id="prevBtn" type="button" aria-label="Previous track">
-        <svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 6h2v12H6zM9.5 12L18 6v12z" fill="currentColor"/></svg>
-      </button>
-      <button class="icon play" id="playBtn" type="button" aria-label="Play">
-        <svg viewBox="0 0 24 24" width="24" height="24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
-      </button>
-      <button class="icon" id="nextBtn" type="button" aria-label="Next track">
-        <svg viewBox="0 0 24 24" width="22" height="22"><path d="M16 6h2v12h-2zM6 6l8.5 6L6 18z" fill="currentColor"/></svg>
-      </button>
-      <button class="icon toggle" id="repeatBtn" type="button" aria-pressed="false">Repeat</button>
-    </div>
-    <div class="seek">
-      <span id="cur">0:00</span>
-      <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Seek" disabled>
-      <span id="dur">0:00</span>
-    </div>
-  </div>
+        <div class="flex items-center justify-between gap-2 mb-3 text-xs">
+          <div class="flex bg-slate-900/70 p-1 rounded-xl border border-slate-800">
+            <button data-filter="all" class="todo-filter-btn px-3 py-1 rounded-lg font-medium bg-cyan-500/20 text-cyan-300 transition">All</button>
+            <button data-filter="active" class="todo-filter-btn px-3 py-1 rounded-lg font-medium text-slate-400 hover:text-slate-200 transition">Active</button>
+            <button data-filter="done" class="todo-filter-btn px-3 py-1 rounded-lg font-medium text-slate-400 hover:text-slate-200 transition">Done</button>
+          </div>
+          <button id="clear-completed-btn" class="text-slate-500 hover:text-rose-400 transition font-medium px-2 py-1">Clear done</button>
+        </div>
 
-  <div class="vol">
-    <input type="range" id="vol" min="0" max="1" step="0.01" value="0.8" aria-label="Volume">
-  </div>
-</footer>
+        <ul id="todo-list" class="flex-1 overflow-y-auto space-y-2 pr-1"></ul>
+      </section>
 
-<script>
-(() => {
-  const $ = (s) => document.querySelector(s);
-  const uid = () => Math.random().toString(36).slice(2, 9);
-  const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const fmt = (s) => (isFinite(s) ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}` : "0:00");
-  const ICON_PLAY = '<svg viewBox="0 0 24 24" width="24" height="24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
-  const ICON_PAUSE = '<svg viewBox="0 0 24 24" width="24" height="24"><path d="M6 5h4v14H6zM14 5h4v14h-4z" fill="currentColor"/></svg>';
+      <!-- 2. POMODORO FOCUS TIMER -->
+      <section class="glass-card rounded-2xl p-5 flex flex-col justify-between h-[460px]">
+        <div class="flex items-center justify-between mb-2">
+          <div class="flex items-center gap-2.5">
+            <span class="p-2 rounded-lg bg-purple-500/15 text-purple-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </span>
+            <h2 class="text-base font-bold text-slate-100">Focus Timer</h2>
+          </div>
+          <button id="mute-toggle-btn" title="Toggle Completion Chime" class="p-1.5 rounded-lg bg-slate-800/80 border border-slate-700 text-slate-300 hover:text-cyan-400 transition">
+            <svg id="sound-on-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+            </svg>
+            <svg id="sound-off-icon" class="w-4 h-4 hidden text-rose-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/>
+            </svg>
+          </button>
+        </div>
 
-  // ---------- State ----------
-  const state = {
-    lists: [{ id: uid(), name: "Library", tracks: [] }],
-    activeId: null,
-    play: { listId: null, index: -1 },
-    playing: false,
-    mode: "local",          // "local" (audio element) or "yt" (embed)
-    shuffle: false,
-    repeat: false,
-    query: "",
-    onlyFavs: false,
-  };
-  state.activeId = state.lists[0].id;
+        <div class="grid grid-cols-3 gap-1.5 bg-slate-900/70 p-1 rounded-xl border border-slate-800 text-xs font-medium">
+          <button data-mode="focus" class="timer-mode-btn py-2 rounded-lg bg-purple-500/20 text-purple-300 border border-purple-500/30 transition">Focus 25m</button>
+          <button data-mode="short" class="timer-mode-btn py-2 rounded-lg text-slate-400 hover:text-slate-200 border border-transparent transition">Short 5m</button>
+          <button data-mode="long" class="timer-mode-btn py-2 rounded-lg text-slate-400 hover:text-slate-200 border border-transparent transition">Long 15m</button>
+        </div>
 
-  const activeList = () => state.lists.find((l) => l.id === state.activeId);
-  const playList = () => state.lists.find((l) => l.id === state.play.listId);
-  const nowTrack = () => (playList() && playList().tracks[state.play.index]) || null;
+        <div class="relative flex items-center justify-center my-4">
+          <svg class="w-52 h-52 accent-ring-glow" viewBox="0 0 200 200">
+            <circle cx="100" cy="100" r="86" fill="transparent" stroke="rgba(30, 41, 59, 0.7)" stroke-width="10"/>
+            <circle id="timer-progress-ring" class="progress-ring__circle" cx="100" cy="100" r="86" fill="transparent" stroke="var(--accent-1)" stroke-width="10" stroke-linecap="round"/>
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center">
+            <span id="timer-display" class="font-mono text-4xl font-bold tracking-wider text-white tabular-nums">25:00</span>
+            <span id="timer-status-label" class="text-[11px] font-semibold uppercase tracking-widest mt-1" style="color: var(--accent-text);">Ready to Focus</span>
+          </div>
+        </div>
 
-  // ---------- Audio + Web Audio graph ----------
-  const audio = new Audio();
-  audio.preload = "auto";
-  audio.volume = 0.8;
+        <div class="flex items-center justify-center gap-3">
+          <button id="timer-start-btn" class="flex-1 py-2.5 px-5 rounded-xl accent-gradient-bg accent-shadow text-white font-semibold text-sm transition hover:brightness-110 cursor-pointer">Start</button>
+          <button id="timer-reset-btn" class="py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 font-medium text-sm transition cursor-pointer">Reset</button>
+        </div>
+      </section>
 
-  let actx = null, analyser = null, freqData = null, timeData = null;
+      <!-- 3. DAILY HABITS TRACKER -->
+      <section class="glass-card rounded-2xl p-5 flex flex-col h-[460px]">
+        <div class="flex items-center justify-between mb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="p-2 rounded-lg bg-emerald-500/15 text-emerald-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+              </svg>
+            </span>
+            <h2 class="text-base font-bold text-slate-100">Daily Habits</h2>
+          </div>
+          <span id="habit-progress-text" class="text-xs font-mono text-emerald-400 font-semibold">0/0</span>
+        </div>
 
-  // Created on the first user gesture, because browsers require one to start audio.
-  function ensureGraph() {
-    if (actx) {
-      if (actx.state === "suspended") actx.resume();
-      return;
-    }
-    actx = new (window.AudioContext || window.webkitAudioContext)();
-    const source = actx.createMediaElementSource(audio);
-    analyser = actx.createAnalyser();
-    analyser.fftSize = 2048;
-    analyser.smoothingTimeConstant = 0.8;
-    source.connect(analyser);
-    analyser.connect(actx.destination);
-    freqData = new Uint8Array(analyser.frequencyBinCount);
-    timeData = new Uint8Array(analyser.fftSize);
-  }
+        <div class="w-full h-2 bg-slate-800/90 rounded-full overflow-hidden mb-4">
+          <div id="habit-progress-bar" class="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 rounded-full transition-all duration-300" style="width: 0%;"></div>
+        </div>
 
-  audio.addEventListener("play", () => { if (state.mode === "local") { state.playing = true; render(); } });
-  audio.addEventListener("pause", () => { if (state.mode === "local") { state.playing = false; render(); } });
-  audio.addEventListener("ended", () => step(1));
-  audio.addEventListener("loadedmetadata", () => { $("#dur").textContent = fmt(audio.duration); });
-  audio.addEventListener("timeupdate", () => {
-    if (state.mode !== "local") return;
-    $("#cur").textContent = fmt(audio.currentTime);
-    if (!seekDragging && audio.duration) $("#seek").value = (audio.currentTime / audio.duration) * 1000;
-  });
+        <form id="habit-form" class="flex gap-2 mb-3">
+          <input id="habit-input" type="text" placeholder="New habit (e.g., Meditate)..." class="flex-1 bg-slate-900/70 border border-slate-700/80 rounded-xl px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/40 transition" autocomplete="off" />
+          <button type="submit" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-emerald-500/20 border border-slate-700 hover:border-emerald-500/40 text-emerald-400 font-semibold text-sm transition cursor-pointer">+</button>
+        </form>
 
-  // ---------- YouTube embed control (postMessage API) ----------
-  function ytCmd(func) {
-    $("#ytFrame").contentWindow?.postMessage(JSON.stringify({ event: "command", func, args: [] }), "*");
-  }
+        <ul id="habit-list" class="flex-1 overflow-y-auto space-y-2 pr-1"></ul>
 
-  // ---------- Playback ----------
-  function setMode(mode) {
-    state.mode = mode;
-    const isYt = mode === "yt";
-    $("#ytWrap").style.display = isYt ? "block" : "none";
-    $("#seek").disabled = isYt;
-    if (!isYt) $("#ytFrame").src = "about:blank";
-  }
+        <button id="habit-reset-btn" class="mt-3 w-full py-2 rounded-xl bg-slate-900/70 hover:bg-slate-800 border border-slate-800 text-xs font-medium text-slate-400 hover:text-slate-200 transition">Reset all checkmarks for today</button>
+      </section>
 
-  function stopAll() {
-    audio.pause();
-    setMode("local");
-    $("#ytFrame").src = "about:blank";
-    state.play = { listId: null, index: -1 };
-    state.playing = false;
-    $("#cur").textContent = "0:00";
-    $("#dur").textContent = "0:00";
-    $("#seek").value = 0;
-  }
-
-  async function playAt(listId, index) {
-    const list = state.lists.find((l) => l.id === listId);
-    const t = list && list.tracks[index];
-    if (!t) return;
-    state.play = { listId, index };
-    ensureGraph();
-
-    if (t.type === "yt") {
-      audio.pause();                       // set mode first so the async pause event is ignored
-      setMode("yt");
-      $("#ytFrame").src = `https://www.youtube.com/embed/${t.ytId}?enablejsapi=1&autoplay=1&rel=0`;
-      state.playing = true;
-    } else {
-      setMode("local");
-      audio.src = t.url;
-      try {
-        await audio.play();
-      } catch (err) {
-        state.playing = false;
-        showMsg("The browser blocked playback. Press Play again.");
-        console.error(err);
-      }
-    }
-    render();
-  }
-
-  function togglePlay() {
-    const t = nowTrack();
-    if (!t) {
-      const l = activeList();
-      if (l.tracks.length) playAt(l.id, 0);
-      return;
-    }
-    if (state.mode === "yt") {
-      ytCmd(state.playing ? "pauseVideo" : "playVideo");
-      state.playing = !state.playing;
-      render();
-    } else if (audio.paused) {
-      ensureGraph();
-      audio.play();
-    } else {
-      audio.pause();
-    }
-  }
-
-  function step(dir) {
-    const l = playList();
-    if (!l || !l.tracks.length) return;
-    let i;
-    if (state.shuffle && l.tracks.length > 1) {
-      do { i = Math.floor(Math.random() * l.tracks.length); } while (i === state.play.index);
-    } else {
-      i = state.play.index + dir;
-      if (i >= l.tracks.length) {
-        if (!state.repeat) { audio.pause(); state.playing = false; render(); return; }
-        i = 0;
-      }
-      if (i < 0) i = l.tracks.length - 1;
-    }
-    playAt(l.id, i);
-  }
-
-  // ---------- Adding media ----------
-  function addFiles(files) {
-    const list = activeList();
-    let added = 0;
-    for (const f of files) {
-      if (!/^audio\//.test(f.type) && !/\.(mp3|wav)$/i.test(f.name)) continue;
-      list.tracks.push({
-        id: uid(), type: "local",
-        title: f.name.replace(/\.[^.]+$/, ""),
-        url: URL.createObjectURL(f),
-      });
-      added++;
-    }
-    if (added) render();
-    else showMsg("Only MP3 and WAV files are supported.");
-  }
-
-  function addYouTube(url) {
-    const m = url.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})/);
-    if (!m) { showMsg("That doesn't look like a YouTube link."); return false; }
-    activeList().tracks.push({ id: uid(), type: "yt", title: `YouTube video · ${m[1]}`, ytId: m[1] });
-    render();
-    return true;
-  }
-
-  function showMsg(text) {
-    $("#msg").textContent = text;
-    clearTimeout(showMsg.t);
-    showMsg.t = setTimeout(() => { $("#msg").textContent = ""; }, 3500);
-  }
-
-  // ---------- Removing and playlists ----------
-  function removeTrack(i) {
-    const l = activeList();
-    const t = l.tracks[i];
-    if (state.play.listId === l.id) {
-      if (state.play.index === i) stopAll();
-      else if (state.play.index > i) state.play.index--;
-    }
-    if (t.type === "local") URL.revokeObjectURL(t.url);
-    l.tracks.splice(i, 1);
-    render();
-  }
-
-  function newPlaylist() {
-    const name = (window.prompt("Playlist name", `Playlist ${state.lists.length + 1}`) || "").trim();
-    if (!name) return;
-    const list = { id: uid(), name, tracks: [] };
-    state.lists.push(list);
-    state.activeId = list.id;
-    render();
-  }
-
-  function deletePlaylist() {
-    const l = activeList();
-    if (state.lists.length < 2) return;
-    if (!window.confirm(`Delete "${l.name}"?`)) return;
-    if (state.play.listId === l.id) stopAll();
-    l.tracks.forEach((t) => { if (t.type === "local") URL.revokeObjectURL(t.url); });
-    state.lists = state.lists.filter((x) => x.id !== l.id);
-    state.activeId = state.lists[0].id;
-    render();
-  }
-
-  // ---------- Rendering ----------
-  function render() {
-    const sel = $("#listSelect");
-    sel.innerHTML = state.lists
-      .map((l) => `<o
+      <!-- 4. QUICK NOTES SCRATCHPAD -->
+      <section class="glass-card rounded-2xl p-5 flex flex-col lg:col-span-2 h-[360px]">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="p-2 rounded-lg bg-amber-500/15 text-amber-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+              </svg>
+            </span>
+            <h2 class="text-base font-bold text-slate-100">Quick Notes</h2>
+          </div>
+          <div class="flex items-center gap-3">
+            <span id="notes-save-status" class="text-[11px] text-emerald-400 font-medium opacity-0 transition-opacity">Saved</span>
+            <span id="notes-char-count" class="text-xs font-mono text-slate-400">0 chars</span>
+            <button id="notes-copy-btn" class="text-xs font-medium px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 transition">Copy</button>
+            <button id="notes-clear-btn" class="text-xs font-medium px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-500/20 border border-slate-700 hover:border-rose-500/40 text-slate-300 hover:text-rose-400 transition">Clear</button>
+          </div>
+        </div>
+        <textarea id="notes-area" placeholder="Jot down ideas, meeting notes, links, or reminders... Everything auto-saves directly to your browser." class="flex-1 w-full bg-slate-900/60 border bor
