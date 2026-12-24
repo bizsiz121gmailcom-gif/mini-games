@@ -361,4 +361,352 @@
             <button id="notes-clear-btn" class="text-xs font-medium px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-500/20 border border-slate-700 hover:border-rose-500/40 text-slate-300 hover:text-rose-400 transition">Clear</button>
           </div>
         </div>
-        <textarea id="notes-area" placeholder="Jot down ideas, meeting notes, links, or reminders... Everything auto-saves directly to your browser." class="flex-1 w-full bg-slate-900/60 border bor
+        <textarea id="notes-area" placeholder="Jot down ideas, meeting notes, links, or reminders... Everything auto-saves directly to your browser." class="flex-1 w-full bg-slate-900/60 border border-slate-700/70 rounded-xl p-4 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-cyan-500/70 focus:ring-1 focus:ring-cyan-500/30 resize-none leading-relaxed font-sans"></textarea>
+      </section>
+
+      <!-- 5. BUILT-IN QUICK CALCULATOR -->
+      <section class="glass-card rounded-2xl p-5 flex flex-col justify-between h-[360px]">
+        <div class="flex items-center justify-between mb-2">
+          <div class="flex items-center gap-2.5">
+            <span class="p-2 rounded-lg bg-cyan-500/15 text-cyan-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+              </svg>
+            </span>
+            <h2 class="text-base font-bold text-slate-100">Calculator</h2>
+          </div>
+          <span class="text-[11px] font-mono text-slate-500">Fast Math</span>
+        </div>
+
+        <div class="bg-slate-950/80 border border-slate-800 rounded-xl px-4 py-3 mb-3 text-right overflow-hidden">
+          <div id="calc-history" class="text-xs font-mono text-slate-500 h-4 truncate"></div>
+          <div id="calc-display" class="text-2xl font-mono font-bold text-cyan-300 truncate">0</div>
+        </div>
+
+        <div class="grid grid-cols-4 gap-2 flex-1">
+          <button data-calc="C" class="calc-btn rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-400 border border-rose-500/20 font-semibold text-sm transition">C</button>
+          <button data-calc="DEL" class="calc-btn rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700/70 font-semibold text-sm transition">⌫</button>
+          <button data-calc="%" class="calc-btn rounded-xl bg-slate-800/80 hover:bg-slate-700 text-cyan-400 border border-slate-700/70 font-semibold text-sm transition">%</button>
+          <button data-calc="/" class="calc-btn rounded-xl bg-purple-500/20 hover:bg-purple-500/30 text-purple-300 border border-purple-500/30 font-bold text-base transition">÷</button>
+
+          <button data-calc="7" class="calc-btn rounded-xl bg-slate-900/80 hover:bg-slate-800 text-white border border-slate-800 font-medium text-sm transition">7</button>
+          <button data-calc="8" class="calc-btn rounded-xl bg-slate-900/80 hover:bg-slate-800 text-white border border-slate-800 font-medium text-sm transition">8</button>
+          <button data-calc="9" class="calc-btn rounded-xl bg-slate-900/80 hover:bg-slate-800 text-white border border-slate-800 font-medium text-sm transition">9</button>
+          <button data-calc="*" class="calc-btn rounded-xl bg-purple-500/20 hover:bg-purple-500/30 text-purple-300 border border-purple-500/30 font-bold text-base transition">×</button>
+
+          <button data-calc="4" class="calc-btn rounded-xl bg-slate-900/80 hover:bg-slate-800 text-white border border-slate-800 font-medium text-sm transition">4</button>
+          <button data-calc="5" class="calc-btn rounded-xl bg-slate-900/80 hover:bg-slate-800 text-white border border-slate-800 font-medium text-sm transition">5</button>
+          <button data-calc="6" class="calc-btn rounded-xl bg-slate-900/80 hover:bg-slate-800 text-white border border-slate-800 font-medium text-sm transition">6</button>
+          <button data-calc="-" class="calc-btn rounded-xl bg-purple-500/20 hover:bg-purple-500/30 text-purple-300 border border-purple-500/30 font-bold text-base transition">−</button>
+
+          <button data-calc="1" class="calc-btn rounded-xl bg-slate-900/80 hover:bg-slate-800 text-white border border-slate-800 font-medium text-sm transition">1</button>
+          <button data-calc="2" class="calc-btn rounded-xl bg-slate-900/80 hover:bg-slate-800 text-white border border-slate-800 font-medium text-sm transition">2</button>
+          <button data-calc="3" class="calc-btn rounded-xl bg-slate-900/80 hover:bg-slate-800 text-white border border-slate-800 font-medium text-sm transition">3</button>
+          <button data-calc="+" class="calc-btn rounded-xl bg-purple-500/20 hover:bg-purple-500/30 text-purple-300 border border-purple-500/30 font-bold text-base transition">+</button>
+
+          <button data-calc="0" class="calc-btn col-span-2 rounded-xl bg-slate-900/80 hover:bg-slate-800 text-white border border-slate-800 font-medium text-sm transition">0</button>
+          <button data-calc="." class="calc-btn rounded-xl bg-slate-900/80 hover:bg-slate-800 text-white border border-slate-800 font-bold text-base transition">.</button>
+          <button data-calc="=" class="calc-btn rounded-xl accent-gradient-bg accent-shadow hover:brightness-110 text-white font-bold text-base transition">=</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="mt-8 text-center text-xs text-slate-600">
+      Command Center &bull; All data is stored locally in your browser via <span class="text-slate-500 font-mono">localStorage</span>.
+    </footer>
+  </div>
+
+  <div id="toast" class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-slate-800/95 border border-cyan-500/40 text-sm text-white shadow-2xl backdrop-blur-md opacity-0 pointer-events-none translate-y-2 flex items-center gap-2">
+    <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+    <span id="toast-msg">Notification</span>
+  </div>
+
+  <script>
+    // 0. THEME ACCENT SWITCHER
+    const themeButtons = document.querySelectorAll('[data-theme-btn]');
+    const themeLabels = { cyan: 'Cyber Cyan', violet: 'Electric Violet', emerald: 'Emerald Neon', gold: 'Sunset Gold' };
+
+    function applyTheme(themeName, notify = false) {
+      const valid = themeLabels[themeName] ? themeName : 'cyan';
+      document.body.setAttribute('data-theme', valid);
+      try { localStorage.setItem('cc_theme', valid); } catch (e) {}
+      themeButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.themeBtn === valid));
+      if (notify && typeof updateTimerUI === 'function') updateTimerUI();
+      if (notify) showToast(`Theme switched to ${themeLabels[valid]}`);
+    }
+    themeButtons.forEach(btn => btn.addEventListener('click', () => applyTheme(btn.dataset.themeBtn, true)));
+    applyTheme(localStorage.getItem('cc_theme') || 'cyan', false);
+
+    // UTILITY: Toast & Storage
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => toast.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none'), 2600);
+    }
+
+    function loadJSON(key, fallback) {
+      try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; }
+      catch (e) { return fallback; }
+    }
+    function saveJSON(key, value) {
+      try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+    }
+
+    // 1. LIVE DIGITAL CLOCK
+    function updateClock() {
+      const now = new Date();
+      const hours = now.getHours();
+      document.getElementById('live-clock').textContent =
+        `${String(hours).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
+      document.getElementById('live-date').textContent = now.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric', year: 'numeric' });
+      let greeting = 'Good evening — time to wind down or wrap up.';
+      if (hours >= 5 && hours < 12) greeting = 'Good morning — ready to crush today?';
+      else if (hours >= 12 && hours < 17) greeting = 'Good afternoon — stay focused and keep momentum.';
+      else if (hours >= 17 && hours < 22) greeting = 'Good evening — great time for deep review.';
+      document.getElementById('greeting-text').textContent = greeting;
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // 2. TO-DO LIST
+    let todos = loadJSON('cc_todos', [
+      { id: 1, text: 'Plan top 3 priorities for today', done: false },
+      { id: 2, text: 'Complete one 25-minute focus session', done: false },
+      { id: 3, text: 'Drink a glass of water', done: true }
+    ]);
+    let todoFilter = 'all';
+    const todoForm = document.getElementById('todo-form');
+    const todoInput = document.getElementById('todo-input');
+    const todoList = document.getElementById('todo-list');
+    const todoCounter = document.getElementById('todo-counter');
+    const filterBtns = document.querySelectorAll('.todo-filter-btn');
+
+    function renderTodos() {
+      todoCounter.textContent = `${todos.filter(t => !t.done).length} left`;
+      const filtered = todos.filter(t => todoFilter === 'active' ? !t.done : (todoFilter === 'done' ? t.done : true));
+      todoList.innerHTML = '';
+      if (filtered.length === 0) {
+        todoList.innerHTML = `<li class="text-center py-10 text-sm text-slate-500 border border-dashed border-slate-800 rounded-xl">No tasks in this view.</li>`;
+        return;
+      }
+      filtered.forEach(task => {
+        const li = document.createElement('li');
+        li.className = `group flex items-center gap-3 p-3 rounded-xl border transition ${task.done ? 'bg-slate-900/40 border-slate-800/60 opacity-65' : 'bg-slate-900/80 border-slate-800 hover:border-cyan-500/35'}`;
+        li.innerHTML = `
+          <button type="button" class="toggle-todo w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition ${task.done ? 'bg-cyan-500 border-cyan-500 text-slate-950' : 'border-slate-600 hover:border-cyan-400'}">
+            ${task.done ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
+          </button>
+          <span class="flex-1 text-sm break-words ${task.done ? 'line-through text-slate-500' : 'text-slate-200'}"></span>
+          <button type="button" class="delete-todo opacity-60 sm:opacity-0 sm:group-hover:opacity-100 p-1 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>`;
+        li.querySelector('span').textContent = task.text;
+        li.querySelector('.toggle-todo').addEventListener('click', () => { task.done = !task.done; saveJSON('cc_todos', todos); renderTodos(); });
+        li.querySelector('.delete-todo').addEventListener('click', () => { todos = todos.filter(t => t.id !== task.id); saveJSON('cc_todos', todos); renderTodos(); });
+        todoList.appendChild(li);
+      });
+    }
+    todoForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const text = todoInput.value.trim();
+      if (!text) return;
+      todos.unshift({ id: Date.now(), text, done: false });
+      todoInput.value = '';
+      saveJSON('cc_todos', todos);
+      renderTodos();
+    });
+    filterBtns.forEach(btn => btn.addEventListener('click', () => {
+      todoFilter = btn.dataset.filter;
+      filterBtns.forEach(b => b.className = 'todo-filter-btn px-3 py-1 rounded-lg font-medium text-slate-400 hover:text-slate-200 transition');
+      btn.className = 'todo-filter-btn px-3 py-1 rounded-lg font-medium bg-cyan-500/20 text-cyan-300 transition';
+      renderTodos();
+    }));
+    document.getElementById('clear-completed-btn').addEventListener('click', () => {
+      const doneCount = todos.filter(t => t.done).length;
+      if (!doneCount) return;
+      todos = todos.filter(t => !t.done);
+      saveJSON('cc_todos', todos);
+      renderTodos();
+      showToast(`Cleared ${doneCount} completed task${doneCount > 1 ? 's' : ''}`);
+    });
+    renderTodos();
+
+    // 3. POMODORO TIMER
+    const TIMER_MODES = {
+      focus: { label: 'Ready to Focus', seconds: 25 * 60, color: '#a855f7' },
+      short: { label: 'Short Break', seconds: 5 * 60, color: '#06b6d4' },
+      long:  { label: 'Long Break', seconds: 15 * 60, color: '#10b981' }
+    };
+    let currentMode = 'focus', timeLeft = TIMER_MODES.focus.seconds, totalTime = TIMER_MODES.focus.seconds;
+    let timerInterval = null, isRunning = false, isMuted = false;
+    const timerDisplay = document.getElementById('timer-display');
+    const timerStatusLabel = document.getElementById('timer-status-label');
+    const timerStartBtn = document.getElementById('timer-start-btn');
+    const progressRing = document.getElementById('timer-progress-ring');
+    const modeBtns = document.querySelectorAll('.timer-mode-btn');
+    const circumference = 2 * Math.PI * 86;
+    progressRing.style.strokeDasharray = `${circumference} ${circumference}`;
+
+    function playChime() {
+      if (isMuted) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx(), now = ctx.currentTime;
+        [523.25, 659.25, 783.99].forEach((freq, i) => {
+          const osc = ctx.createOscillator(), gain = ctx.createGain();
+          osc.type = 'sine'; osc.frequency.setValueAtTime(freq, now + i * 0.16);
+          gain.gain.setValueAtTime(0.001, now + i * 0.16);
+          gain.gain.exponentialRampToValueAtTime(0.15, now + i * 0.16 + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.16 + 0.9);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(now + i * 0.16); osc.stop(now + i * 0.16 + 0.95);
+        });
+      } catch (e) {}
+    }
+
+    function updateTimerUI() {
+      timerDisplay.textContent = `${String(Math.floor(timeLeft / 60)).padStart(2, '0')}:${String(timeLeft % 60).padStart(2, '0')}`;
+      progressRing.style.strokeDashoffset = circumference * (1 - timeLeft / totalTime);
+      const accentColor = getComputedStyle(document.body).getPropertyValue('--accent-1').trim() || '#06b6d4';
+      progressRing.style.stroke = currentMode === 'focus' ? accentColor : TIMER_MODES[currentMode].color;
+    }
+
+    function pauseTimer() {
+      isRunning = false; clearInterval(timerInterval);
+      timerStartBtn.textContent = 'Start';
+      timerDisplay.classList.remove('timer-active');
+    }
+
+    function setTimerMode(mode) {
+      pauseTimer(); currentMode = mode; totalTime = TIMER_MODES[mode].seconds; timeLeft = totalTime;
+      timerStatusLabel.textContent = TIMER_MODES[mode].label;
+      modeBtns.forEach(btn => btn.className = btn.dataset.mode === mode
+        ? 'timer-mode-btn py-2 rounded-lg bg-purple-500/20 text-purple-300 border border-purple-500/30 transition'
+        : 'timer-mode-btn py-2 rounded-lg text-slate-400 hover:text-slate-200 border border-transparent transition');
+      updateTimerUI();
+    }
+
+    timerStartBtn.addEventListener('click', () => {
+      if (isRunning) { pauseTimer(); timerStatusLabel.textContent = 'Paused'; }
+      else {
+        if (timeLeft === 0) timeLeft = totalTime;
+        isRunning = true; timerStartBtn.textContent = 'Pause';
+        timerStatusLabel.textContent = currentMode === 'focus' ? 'Focusing...' : 'On Break...';
+        timerDisplay.classList.add('timer-active');
+        timerInterval = setInterval(() => {
+          if (timeLeft > 0) { timeLeft--; updateTimerUI(); }
+          else { pauseTimer(); playChime(); timerStatusLabel.textContent = 'Session Complete!'; showToast('Pomodoro timer finished!'); }
+        }, 1000);
+      }
+    });
+    document.getElementById('timer-reset-btn').addEventListener('click', () => { pauseTimer(); timeLeft = totalTime; timerStatusLabel.textContent = TIMER_MODES[currentMode].label; updateTimerUI(); });
+    modeBtns.forEach(btn => btn.addEventListener('click', () => setTimerMode(btn.dataset.mode)));
+    document.getElementById('mute-toggle-btn').addEventListener('click', () => {
+      isMuted = !isMuted;
+      document.getElementById('sound-on-icon').classList.toggle('hidden', isMuted);
+      document.getElementById('sound-off-icon').classList.toggle('hidden', !isMuted);
+      showToast(isMuted ? 'Timer chime muted' : 'Timer chime enabled');
+    });
+    updateTimerUI();
+
+    // 4. DAILY HABITS
+    let habits = loadJSON('cc_habits', [
+      { id: 1, name: 'Drink Water (2L)', done: false },
+      { id: 2, name: 'Study / Deep Work', done: false },
+      { id: 3, name: 'Exercise / Walk', done: false },
+      { id: 4, name: 'Read 20 Pages', done: false }
+    ]);
+    const habitList = document.getElementById('habit-list');
+    function renderHabits() {
+      const total = habits.length, done = habits.filter(h => h.done).length;
+      const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+      document.getElementById('habit-progress-text').textContent = `${done}/${total} (${pct}%)`;
+      document.getElementById('habit-progress-bar').style.width = `${pct}%`;
+      habitList.innerHTML = '';
+      habits.forEach(habit => {
+        const li = document.createElement('li');
+        li.className = `group flex items-center justify-between gap-2 p-3 rounded-xl border transition cursor-pointer ${habit.done ? 'bg-emerald-500/10 border-emerald-500/30' : 'bg-slate-900/75 border-slate-800 hover:border-slate-700'}`;
+        li.innerHTML = `
+          <div class="flex items-center gap-3 flex-1 min-w-0">
+            <span class="w-5 h-5 rounded-full border flex items-center justify-center shrink-0 transition ${habit.done ? 'bg-emerald-500 border-emerald-500 text-slate-950' : 'border-slate-600'}">
+              ${habit.done ? '<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
+            </span>
+            <span class="text-sm truncate ${habit.done ? 'text-emerald-300 font-medium' : 'text-slate-200'}"></span>
+          </div>
+          <button type="button" class="delete-habit opacity-60 sm:opacity-0 sm:group-hover:opacity-100 p-1 rounded-lg text-slate-500 hover:text-rose-400 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>`;
+        li.querySelector('.text-sm').textContent = habit.name;
+        li.addEventListener('click', e => { if (e.target.closest('.delete-habit')) return; habit.done = !habit.done; saveJSON('cc_habits', habits); renderHabits(); });
+        li.querySelector('.delete-habit').addEventListener('click', e => { e.stopPropagation(); habits = habits.filter(h => h.id !== habit.id); saveJSON('cc_habits', habits); renderHabits(); });
+        habitList.appendChild(li);
+      });
+    }
+    document.getElementById('habit-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const input = document.getElementById('habit-input'), name = input.value.trim();
+      if (!name) return;
+      habits.push({ id: Date.now(), name, done: false }); input.value = '';
+      saveJSON('cc_habits', habits); renderHabits();
+    });
+    document.getElementById('habit-reset-btn').addEventListener('click', () => { habits.forEach(h => h.done = false); saveJSON('cc_habits', habits); renderHabits(); showToast('All habit checkmarks reset'); });
+    renderHabits();
+
+    // 5. QUICK NOTES
+    const notesArea = document.getElementById('notes-area');
+    const notesCharCount = document.getElementById('notes-char-count');
+    const notesSaveStatus = document.getElementById('notes-save-status');
+    let noteSaveTimeout;
+    notesArea.value = localStorage.getItem('cc_notes') || '';
+    notesCharCount.textContent = `${notesArea.value.length} chars`;
+    notesArea.addEventListener('input', () => {
+      notesCharCount.textContent = `${notesArea.value.length} chars`;
+      localStorage.setItem('cc_notes', notesArea.value);
+      notesSaveStatus.classList.remove('opacity-0');
+      clearTimeout(noteSaveTimeout);
+      noteSaveTimeout = setTimeout(() => notesSaveStatus.classList.add('opacity-0'), 1000);
+    });
+    document.getElementById('notes-clear-btn').addEventListener('click', () => {
+      if (!notesArea.value) return;
+      notesArea.value = ''; localStorage.setItem('cc_notes', ''); notesCharCount.textContent = '0 chars'; showToast('Notes cleared');
+    });
+    document.getElementById('notes-copy-btn').addEventListener('click', () => {
+      if (!notesArea.value) return;
+      notesArea.select();
+      try { document.execCommand('copy'); showToast('Notes copied to clipboard'); } catch (e) { showToast('Unable to copy'); }
+      window.getSelection().removeAllRanges();
+    });
+
+    // 6. CALCULATOR
+    const calcDisplay = document.getElementById('calc-display');
+    const calcHistory = document.getElementById('calc-history');
+    let calcExpression = '';
+    document.querySelectorAll('.calc-btn').forEach(btn => btn.addEventListener('click', () => {
+      const val = btn.dataset.calc;
+      if (val === 'C') { calcExpression = ''; calcHistory.textContent = ''; calcDisplay.textContent = '0'; }
+      else if (val === 'DEL') { calcExpression = calcExpression.slice(0, -1); calcDisplay.textContent = calcExpression || '0'; }
+      else if (val === '=') {
+        if (!calcExpression) return;
+        try {
+          const sanitized = calcExpression.replace(/%/g, '/100');
+          if (!/^[0-9+\-*/.() ]+$/.test(sanitized)) throw new Error();
+          const result = Function(`"use strict"; return (${sanitized})`)();
+          if (!isFinite(result)) throw new Error();
+          calcHistory.textContent = `${calcExpression} =`;
+          calcExpression = String(Number(result.toFixed(10)));
+          calcDisplay.textContent = calcExpression;
+        } catch (e) { calcDisplay.textContent = 'Error'; calcExpression = ''; }
+      } else {
+        const ops = ['+', '-', '*', '/', '.'];
+        if (ops.includes(val) && ops.includes(calcExpression.slice(-1))) calcExpression = calcExpression.slice(0, -1) + val;
+        else calcExpression += val;
+        calcDisplay.textContent = calcExpression || '0';
+      }
+    }));
+  </script>
+</body>
+</html>
